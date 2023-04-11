@@ -24,11 +24,11 @@ Still, half a pixel of alignment error if we get unlucky is still a bit jarring 
 
 Whatever the tolerable amount of offset between stitched images is will depend on your application, but I would say that 1/4 pixel is acceptable for most applications. We can apply one more trick to get this 1/4th worst case scenario covered. Let's say we want to target 5um projected pixel size. If we set our optics such that each *DMD pixel* is projected at **half** that, so 2.5um,  and divide the array up in groups of 2x2 pixels, our effective maximum pixel error becomes 1/4 project pixel. Of course this means we only get half the DMD array size (e.g. instead of 600x600 pixels we now only get 300x300). 
 
-[drawing]
+![superpixel](media/diagrams/encoder_strategy_superpixel.png)
 
 ###  Deliberate exposure field overlap
 
 In the diagrams above I assumed we do not design any overlap between different field exposures. Adding a few pixels (theoretically just one should be enough, assuming the strategies above are employed to ensure max 0.25/0.5px offset) that overlap between exposure fields (splitting the exposure time between the fields) can further reduce exposure differences at the edge.
 
-[drawing]
+![edgepixel](media/diagrams/encoder_strategy_edgepixel.png)
 
